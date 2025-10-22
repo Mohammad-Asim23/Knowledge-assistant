@@ -1,0 +1,36 @@
+# Flask Web Framework
+Flask>=3.0.0
+Werkzeug>=3.0.0
+
+# LangChain and Components
+langchain>=0.1.0
+langchain-community>=0.0.20
+
+# Embeddings
+sentence-transformers>=2.5.0
+
+# Vector Store
+faiss-cpu>=1.8.0
+# Use faiss-gpu if you have CUDA GPU
+
+# Document Loaders
+pypdf>=3.0.0  # Required for PDF processing
+PyPDF2>=3.0.0
+pdfplumber>=0.10.0  # Enhanced PDF extraction
+python-docx>=1.1.0
+docx2txt>=0.8
+
+# Optional: OCR Support for Scanned PDFs
+# Uncomment if needed for image-based PDFs:
+# pdf2image>=1.16.3
+# pytesseract>=0.3.10
+# Note: Also requires tesseract-ocr installed on system:
+# macOS: brew install tesseract poppler
+# Linux: apt-get install tesseract-ocr poppler-utils
+
+# Utilities
+numpy>=1.26.0  # Python 3.12+ compatible
+requests>=2.31.0
+pillow>=10.0.0
+
+

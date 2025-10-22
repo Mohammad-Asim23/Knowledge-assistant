@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Offline Knowledge Assistant - Privacy-First RAG</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Left Sidebar - Session History -->
+        <aside class="sidebar-left">
+            <div class="sidebar-header">
+                <h3>📚 Sessions</h3>
+                <button class="icon-btn" id="newSessionBtn" title="New Session">
+                    <svg width="20" height="20" fill="currentColor">
+                        <path d="M10 3v14M3 10h14"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="sessions-list" id="sessionsList">
+                <p class="empty-state">No sessions yet</p>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <div class="chat-header">
+                <div class="header-left">
+                    <div class="logo">
+                        <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                            <rect width="32" height="32" rx="8" fill="url(#gradient)"/>
+                            <path d="M16 10v12M10 16h12" stroke="white" stroke-width="2"/>
+                            <defs>
+                                <linearGradient id="gradient" x1="0" y1="0" x2="32" y2="32">
+                                    <stop offset="0%" stop-color="#667eea"/>
+                                    <stop offset="100%" stop-color="#764ba2"/>
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                        <div>
+                            <h1>Knowledge Assistant</h1>
+                            <p class="subtitle">100% Offline & Private</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="header-actions">
+                    <button class="icon-btn" id="exportSessionBtn" title="Export Session">
+                        <svg width="20" height="20" fill="currentColor">
+                            <path d="M3 15v4h14v-4M10 3v10m-3-3l3-3 3 3"/>
+                        </svg>
+                    </button>
+                    <button class="icon-btn" id="clearChatBtn" title="Clear Chat">
+                        <svg width="20" height="20" fill="currentColor">
+                            <path d="M3 6h14M5 6v12h10V6M8 3h6v3H8z"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <div class="chat-container" id="chatContainer">
+                <div class="welcome-message">
+                    <div class="welcome-icon">🔒</div>
+                    <h2>Welcome to Your Offline Knowledge Assistant!</h2>
+                    <p>Upload documents and ask questions - all conversations are saved and searchable.</p>
+                    <div class="features">
+                        <div class="feature">
+                            <span class="feature-icon">💾</span>
+                            <span>Persistent Sessions</span>
+                        </div>
+                        <div class="feature">
+                            <span class="feature-icon">🔒</span>
+                            <span>100% Private</span>
+                        </div>
+                        <div class="feature">
+                            <span class="feature-icon">📚</span>
+                            <span>Multi-Document Search</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="input-container">
+                <form id="queryForm" class="query-form">
+                    <textarea 
+                        id="queryInput" 
+                        placeholder="Ask a question about your documents..."
+                        rows="1"
+                        autocomplete="off"
+                    ></textarea>
+                    <button type="submit" id="askBtn" class="ask-btn" disabled>
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M2 21l21-9L2 3v7l15 2-15 2v7z"/>
+                        </svg>
+                    </button>
+                </form>
+                <div class="input-hint">
+                    <kbd>Enter</kbd> to send • <kbd>Shift+Enter</kbd> for new line
+                </div>
+            </div>
+        </main>
+
+        <!-- Right Sidebar - Stats Only -->
+        <aside class="sidebar-right">
+            <div class="sidebar-section">
+                <h3>📊 Stats</h3>
+                <div class="stats-grid">
+                    <div class="stat">
+                        <span class="stat-label">Vectors</span>
+                        <span class="stat-value" id="vectorCount">0</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-label">Sessions</span>
+                        <span class="stat-value" id="sessionCount">0</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="sidebar-section">
+                <div class="section-header">
+                    <h3>📄 Current Doc</h3>
+                </div>
+                <div class="documents-list" id="documentsList">
+                    <p class="empty-state">No document</p>
+                </div>
+            </div>
+        </aside>
+        
+        <!-- Hidden file input -->
+        <input type="file" id="fileInput" accept=".pdf,.txt,.docx,.doc,.csv,.md" hidden>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-content">
+            <div class="spinner"></div>
+            <p id="loadingMessage">Processing...</p>
+        </div>
+    </div>
+
+    <!-- Export Modal -->
+    <div class="modal" id="exportModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Export Session</h3>
+                <button class="close-btn" id="closeExportModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>Choose export format:</p>
+                <div class="export-options">
+                    <button class="export-btn" data-format="json">
+                        <span>📄</span> JSON
+                    </button>
+                    <button class="export-btn" data-format="txt">
+                        <span>📝</span> Text
+                    </button>
+                    <button class="export-btn" data-format="md">
+                        <span>📋</span> Markdown
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
+
+
